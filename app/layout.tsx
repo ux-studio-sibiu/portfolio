@@ -20,6 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  // What the relative link-preview images and canonical URLs on each /<slug>
+  // page are resolved against. SITE_URL overrides it per deployment.
+  metadataBase: new URL(process.env.SITE_URL ?? "https://dev.studiosibiu.com"),
   title: "Razvan Turcanu — Frontend Developer",
   description: "Selected work by a frontend developer building fast, functional interfaces.",
 };

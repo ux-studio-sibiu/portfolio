@@ -45,7 +45,10 @@ type NavigationApi = {
 };
 const navigationApi = () => (typeof window === "undefined" ? undefined : (window as Window & { navigation?: NavigationApi }).navigation);
 
-export function ShowcaseLinear({ children }: { children: React.ReactNode }) {
+// `initialSlug` is the project a /<slug> URL names (app/[slug]/page.tsx). The
+// page loads with that entry scrolled to and its detail open, so closing it
+// lands on the entry in the list rather than at the top of the page.
+export function ShowcaseLinear({ children, initialSlug }: { children: React.ReactNode; initialSlug?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   // The index pane, which is also the surface the divider watches the cursor
@@ -89,13 +92,25 @@ export function ShowcaseLinear({ children }: { children: React.ReactNode }) {
 
   // Takes the element rather than a number, so a band can hand back whatever it
   // was given without having to know where that sits in the whole list.
-  const openItem = (item: React.ReactElement<ProjectProps>) => {
+  //
+  // `landed` is the open a /<slug> URL starts with: the address already names
+  // the project, so there is no history step to add — see closeItem for how
+  // that one closes.
+  const openItem = (item: React.ReactElement<ProjectProps>, landed = false) => {
     const idx = items.indexOf(item);
     if (idx < 0) return;
     setOpenIndex(idx);
     setActiveIndex(idx);
+    if (landed) {
+      beforeOpen.current = null;
+      return;
+    }
     beforeOpen.current = { key: navigationApi()?.currentEntry?.key, length: 0 };
-    history.pushState({ project: idx }, "");
+    // The address names the open project, so it can be copied and shared; it
+    // is the same /<slug> app/[slug]/page.tsx answers on a fresh load. Next
+    // keeps its own page in the entry it copies over, so this changes the URL
+    // without navigating anywhere.
+    history.pushState({ project: idx }, "", `/${item.props.slug}`);
     beforeOpen.current.length = history.length;
   };
 
@@ -112,6 +127,13 @@ export function ShowcaseLinear({ children }: { children: React.ReactNode }) {
   const beforeOpen = useRef<{ key?: string; length: number } | null>(null);
   const closeItem = () => {
     const before = beforeOpen.current;
+    // Opened by the URL the page loaded on: there is nowhere in this page to go
+    // back to, so the address is swapped for the list's in place instead.
+    if (!before) {
+      history.replaceState(null, "", "/");
+      setActiveIndex(null);
+      return;
+    }
     const nav = navigationApi();
     if (before?.key && nav) {
       nav.traverseTo(before.key)?.finished?.catch(() => history.back());
@@ -137,6 +159,21 @@ export function ShowcaseLinear({ children }: { children: React.ReactNode }) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     entry?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   };
+
+  // Once, after mount, for a /<slug> URL. Instant rather than smooth: it is
+  // where the page starts, not somewhere it travels to. Opened just after the
+  // jump, and a task rather than a frame (a background tab gets no frames),
+  // so the scroll triggers have measured the page and settle the thumbs above
+  // the entry in their arrived state instead of hiding them.
+  useEffect(() => {
+    if (!initialSlug) return;
+    const item = items.find((child) => child.props.slug === initialSlug);
+    if (!item) return;
+    scroller.current?.querySelector<HTMLElement>(`[data-slug="${initialSlug}"]`)?.scrollIntoView({ behavior: "auto", block: "start" });
+    const timer = window.setTimeout(() => { ScrollTrigger.refresh(); openItem(item, true); });
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Menu entries are section LABELS, matched back to the band that declared
   // one. scrollIntoView rather than a scrollTop sum, because which element
@@ -183,7 +220,14 @@ export function ShowcaseLinear({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const onPop = () => setActiveIndex(null);
+    // Back closes the pane. Forward onto an entry that was a project reopens it,
+    // so the address and what is on screen never disagree.
+    const onPop = (e: PopStateEvent) => {
+      const idx = e.state?.project;
+      if (typeof idx !== "number") return setActiveIndex(null);
+      setOpenIndex(idx);
+      setActiveIndex(idx);
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
