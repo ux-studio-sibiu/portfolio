@@ -146,7 +146,6 @@ export const entries = (
       stack="js, canvas 2d, webgl, perspective projection, playwright, claude code"
       href="https://discovery-museum.vercel.app/"
       viewLabel="Visit Museum"
-      summary={<>museum rooms that <Highlight>reveal their artwork as visitors paint</Highlight> the walls</>}
       points={
         <>
           <li><Highlight>interactive concept</Highlight> for presenting content, by gradually revealing museum spaces and pieces</li>
