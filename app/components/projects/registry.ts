@@ -15,6 +15,7 @@ export const DETAILS: Record<string, React.ComponentType> = {
   map: dynamic(() => import("./map/map")),
   casedeschise: dynamic(() => import("./casedeschise/casedeschise")),
   "four-in-one": dynamic(() => import("./four-in-one/four-in-one")),
+  "discovery-museum": dynamic(() => import("./discovery-museum/discovery-museum")),
   "stop-motion": dynamic(() => import("./stop-motion/stop-motion")),
   "romanian-borders": dynamic(() => import("./romanian-borders/romanian-borders")),
 

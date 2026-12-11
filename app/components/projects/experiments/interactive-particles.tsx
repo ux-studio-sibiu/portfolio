@@ -6,7 +6,7 @@ import "./experiment.scss";
 // clipboard-write lets the page's own Copy buttons (the prompt, the settings)
 // reach the clipboard from inside the frame, as the other tools' embeds do.
 
-// The deployed URL, also the entry's href in page.tsx.
+// The deployed URL, also the entry's href in portfolio.tsx.
 const SRC = "https://experiments-five-bice.vercel.app/interactive-particles/";
 
 export default function InteractiveParticles() {

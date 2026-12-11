@@ -69,7 +69,7 @@
 
   // A frame with no frame: no border, no hatched shadow, no plate behind it, so
   // a picture already on white (the particles portrait) sits straight on the
-  // page. Set per entry with className="plain-thumb" in page.tsx.
+  // page. Set per entry with className="plain-thumb" in portfolio.tsx.
   .scroll-entry-secondary.plain-thumb > .entry-visual > .entry-thumb {
     border: 0;
     background: none;
@@ -295,7 +295,7 @@
   // A feature row (Design Tooling, Interactive data visualization): the FIRST
   // entry takes the wide column and the full height of the row, and the rest
   // stack in the narrow one beside it. Which one is the big one is therefore
-  // document order — reorder them in page.tsx to change it. What differs per row
+  // document order — reorder them in portfolio.tsx to change it. What differs per row
   // — the feature's proportion, and how fast the group arrives — is set on the
   // row's own class below.
   //
@@ -493,7 +493,7 @@
       // under, the second line breaks early. My first website, written last,
       // wraps onto a third line of its own, against the right edge.
       //
-      // It follows the ORDER of the entries in page.tsx, so reordering them or
+      // It follows the ORDER of the entries in portfolio.tsx, so reordering them or
       // changing which one is .wide wants this number worked out again: it is
       // the widths of whichever three share the last line, plus two gaps. The
       // cap on --frame-h above divides by the same sum.
@@ -514,7 +514,7 @@
 
     // Landscape rather than square. Height is fixed now, so this adds WIDTH —
     // they grow sideways instead of the square ones losing height. Set per entry
-    // with `className` in page.tsx, and scoped to this row so the names cannot
+    // with `className` in portfolio.tsx, and scoped to this row so the names cannot
     // reach the tools grid above it.
     .frame-cell.wide {
       width: calc(var(--frame-h) * 4 / 3);
@@ -532,7 +532,7 @@
     // 1495 x 325 banner (subtitlu4.jpg), cut to exactly what shows. Cropping
     // the strip in CSS instead left the visible third blurred, since the image
     // was sized for the whole strip at the cell's width. Written last in
-    // page.tsx, so it has the third line to itself.
+    // portfolio.tsx, so it has the third line to itself.
     .frame-cell.first-site {
       width: calc(var(--frame-h) * 450 / 325);
     }

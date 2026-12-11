@@ -28,6 +28,10 @@ export type ProjectProps = {
   // A second thumbnail, shown beside the first. For a project where one frame
   // does not say enough on its own; both open the same detail.
   thumbAlt?: StaticImageData;
+  // In place of `thumb`: a sprite of four pictures, top to bottom — the
+  // resting one, its plain version, and two painted in by a brush on hover.
+  // See brush-stack.tsx.
+  thumbLayers?: StaticImageData;
   // Prints the title over the thumbnail. For the frames that are a texture or a
   // field of noise rather than a picture of a screen: there is nothing in them
   // to recognise, so they say what they are. Opt-in, because a screenshot of a

@@ -5,7 +5,7 @@ import "./experiment.scss";
 // full library.
 //
 // The slug, this file and the component keep the old name: the registry key is
-// what page.tsx points at, and renaming a lookup is not what renaming a project
+// what portfolio.tsx points at, and renaming a lookup is not what renaming a project
 // on the page asks for.
 
 export default function Radio() {

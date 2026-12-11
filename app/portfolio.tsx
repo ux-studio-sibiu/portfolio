@@ -13,6 +13,8 @@ import textureStudioThumb from "@/app/assets/projects/texture-studio.jpg";
 import lightStudyThumb from "@/app/assets/projects/flashlight-webcam-2.jpg";
 import romanianBordersThumb from "@/app/assets/projects/romanian-borders.webp";
 import stopMotionEditorThumb from "@/app/assets/projects/stop-motion-editor.webp";
+// The museum's four thumbnail pictures in one sprite — see brush-stack.tsx.
+import museumLayers from "@/app/assets/projects/discovery-museum-layers.webp";
 import { Highlight } from "@/app/components/highlight/highlight";
 import { RadioThumb } from "@/app/components/radio-thumb/radio-thumb";
 import { RandomizeThumb } from "@/app/components/randomize-thumb/randomize-thumb";
@@ -130,6 +132,32 @@ export const entries = (
         </>
       }
     /> */}
+
+    <LinearProject
+      group="experiments"
+      slug="discovery-museum"
+      className="xl"
+      thumbLayers={museumLayers}
+      embed
+      title="Interactive discovery museum"
+      railTitle="Discovery museum"
+      year="2026"
+      role="concept, ux, design, dev"
+      stack="js, canvas 2d, webgl, perspective projection, playwright, claude code"
+      href="https://discovery-museum.vercel.app/"
+      viewLabel="Visit Museum"
+      summary={<>museum rooms that <Highlight>reveal their artwork as visitors paint</Highlight> the walls</>}
+      points={
+        <>
+          <li><Highlight>interactive concept</Highlight> for presenting content, by gradually revealing museum spaces and pieces</li>
+          <li>invites exploration and discovery but also creative control to create your own designs</li>
+          <li>initially empty and uninviting, the museum comes to life by <Highlight>painting over the walls</Highlight></li>
+          <li>features an in-house <Highlight>composing canvas</Highlight> where the magic happens to set up perspectives, textures, wall pieces and cutouts via an intuitive ui </li>
+          <li><Highlight>toggle the canvas</Highlight> with <Highlight>ctrl + e</Highlight>, upload custom assets and create your own experiences</li>
+          <li>changes persist in the browser's storage</li>
+        </>
+      }
+    />
 
     <LinearProject
       group="experiments"

@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { CursorCard, useCursorCard, type CursorCardItem } from "@/app/components/cursor-card/cursor-card";
+import { BrushStack } from "@/app/components/brush-reveal/brush-stack";
 import { Highlight } from "@/app/components/highlight/highlight";
 import { cutoutProps, VIEW_LABEL, type ProjectProps } from "@/app/components/showcase-linear/project";
 import { stableHash } from "@/app/components/stable-hash/stable-hash";
@@ -132,7 +133,7 @@ const tiltOf = (slug = "") => {
 };
 
 // `items` is every entry of the band — experiments, tools and various — in
-// page.tsx order, and that order is the order on the page: an experiment is a
+// portfolio.tsx order, and that order is the order on the page: an experiment is a
 // row of its own, and a group's row (Design Tooling, Archive) appears where the
 // group's FIRST entry sits, holding all of that group's entries.
 export function BandExperiments({
@@ -162,7 +163,7 @@ export function BandExperiments({
   // A tool's name inside a sentence, opening exactly what its frame opens. A
   // button, not an anchor: it is a pane sliding over the page, not a navigation
   // to a URL of its own. .inline-link is the shared style — see globals. Falls
-  // back to plain text when no entry carries that slug, so page.tsx can drop a
+  // back to plain text when no entry carries that slug, so portfolio.tsx can drop a
   // tool without this going looking for it.
   //
   // A function returning an element, NOT a component declared in this body. A
@@ -492,8 +493,9 @@ export function BandExperiments({
             button, so the obvious click works — and its card says what the
             button says (viewLabel) when the entry sets one. With no picture
             it is a blank frame (.is-empty), the same as a project with none. */}
-        <button type="button" className={`entry-thumb${child.props.thumbNode || child.props.thumb ? "" : " is-empty"}${cutoutProps(child.props).className}`} style={cutoutProps(child.props).style} onClick={() => onOpen(child)} aria-label={`Open ${child.props.title}`} {...card.bind(child.props.viewLabel ?? VIEW_LABEL)}>
+        <button type="button" className={`entry-thumb${child.props.thumbNode || child.props.thumb || child.props.thumbLayers ? "" : " is-empty"}${cutoutProps(child.props).className}`} style={cutoutProps(child.props).style} onClick={() => onOpen(child)} aria-label={`Open ${child.props.title}`} {...card.bind(child.props.viewLabel ?? VIEW_LABEL)}>
           {child.props.thumbNode
+            ?? (child.props.thumbLayers && <BrushStack sprite={child.props.thumbLayers} />)
             ?? (child.props.thumb && <Image src={child.props.thumb} alt="" sizes="(min-width: 768px) 30vw, 100vw" placeholder="blur" className="frame-img" />)}
         </button>
       </div>
@@ -517,7 +519,7 @@ export function BandExperiments({
           )}
 
           {/* Same list the projects band carries, and written the same
-              way in page.tsx. An experiment had nowhere to say what it
+              way in portfolio.tsx. An experiment had nowhere to say what it
               actually does before this — the props were being set and
               then rendered by nobody. */}
           {child.props.points && <ul className="entry-points">{child.props.points}</ul>}
@@ -536,7 +538,7 @@ export function BandExperiments({
         <h2 className="band-heading">Experiments</h2>
 
         <ul className="experiment-list">
-          {/* In page.tsx order. A grouped entry renders its group's whole row
+          {/* In portfolio.tsx order. A grouped entry renders its group's whole row
               the first time the group comes up, and nothing after that. */}
           {items.map((child, i) => {
             const group = child.props.group;
@@ -556,7 +558,7 @@ export function BandExperiments({
   );
 
   // The two group rows: their copy lives here, their position comes from
-  // page.tsx (see the list above). Functions returning elements, like
+  // portfolio.tsx (see the list above). Functions returning elements, like
   // experimentEntry.
   function toolsRow() {
     return (

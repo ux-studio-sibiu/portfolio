@@ -5,6 +5,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { BrushStack } from "@/app/components/brush-reveal/brush-stack";
 import { CursorCard, useCursorCard } from "@/app/components/cursor-card/cursor-card";
 import { Highlight } from "@/app/components/highlight/highlight";
 import { cutoutProps, VIEW_LABEL, type ProjectProps } from "@/app/components/showcase-linear/project";
@@ -42,7 +43,7 @@ const pairStyle = ({ thumb, thumbAlt }: ProjectProps) => {
 //
 // An entry's `className` lands next to .scroll-entry, which is how a project
 // picks its own thumbnail size: `large` and `small` in band-projects.scss, or
-// nothing for the middle one. Chosen per project in page.tsx rather than worked
+// nothing for the middle one. Chosen per project in portfolio.tsx rather than worked
 // out from the position here, so the column can be mixed by eye — it is a
 // composition, not a pattern.
 //
@@ -287,8 +288,9 @@ export function BandProjects({
               <div className={`visual-sticky${child.props.thumbAlt ? " has-pair" : ""}`} style={pairStyle(child.props)}>
                 {/* The image opens the project too — same target as the
                     View project button, so the obvious click works. */}
-                <button type="button" className={`entry-thumb${child.props.thumb ? "" : " is-empty"}${cutoutProps(child.props).className}`} style={cutoutProps(child.props).style} onClick={() => onOpen(child)} aria-label={`Open ${child.props.title}`} {...card.bind(child.props.viewLabel ?? VIEW_LABEL)}>
+                <button type="button" className={`entry-thumb${child.props.thumb || child.props.thumbLayers ? "" : " is-empty"}${cutoutProps(child.props).className}`} style={cutoutProps(child.props).style} onClick={() => onOpen(child)} aria-label={`Open ${child.props.title}`} {...card.bind(child.props.viewLabel ?? VIEW_LABEL)}>
                   {child.props.thumb && <Image src={child.props.thumb} alt="" sizes="(min-width: 1440px) 420px, (min-width: 768px) 30vw, 100vw" placeholder="blur" className="thumb-img" />}
+                  {child.props.thumbLayers && <BrushStack sprite={child.props.thumbLayers} />}
                   {/* <span className="thumb-index">{num(idx)}</span> */}
                 </button>
 

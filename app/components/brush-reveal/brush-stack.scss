@@ -1,0 +1,27 @@
+// The four layers of a BrushStack, one over the other, sized by the sprite's
+// frame proportions (set inline) so the thumbnail box is the picture's shape.
+.nsc-brush-stack {
+  position: relative;
+  display: block;
+  width: 100%;
+
+  .frame {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: 100% 400%;
+  }
+
+  // The plain picture: in across the first stroke (its length, --under-fade,
+  // set inline from the stroke itself), back out quickly with the paint.
+  .under {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .entry-thumb:hover & .under,
+  .entry-thumb:focus-visible & .under {
+    opacity: 1;
+    transition: opacity var(--under-fade, 2s) ease-in-out;
+  }
+}

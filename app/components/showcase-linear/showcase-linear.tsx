@@ -74,8 +74,8 @@ export function ShowcaseLinear({ children, initialSlug }: { children: React.Reac
   // One list, split for display only: both bands open into the same pane, and
   // the index that reaches history is the position in `items` either way.
   const projects = items.filter((child) => !child.props.group);
-  // The experiments band takes its entries in page.tsx order, all groups in one
-  // list, so where something sits in page.tsx is where it sits on the page.
+  // The experiments band takes its entries in portfolio.tsx order, all groups in one
+  // list, so where something sits in portfolio.tsx is where it sits on the page.
   const bandItems = items.filter((child) => child.props.group);
   const detail = openIndex === null ? undefined : items[openIndex]?.props;
   const Body = detail ? DETAILS[detail.slug] : undefined;
@@ -504,7 +504,7 @@ export function ShowcaseLinear({ children, initialSlug }: { children: React.Reac
               <BandProjects items={projects} onOpen={openItem} />
               {/* Two shapes for the same kind of entry: a row each with its own
                   copy, or a wall of frames with one block of copy for the set.
-                  Which group takes which is the `group` prop in page.tsx. */}
+                  Which group takes which is the `group` prop in portfolio.tsx. */}
               <BandExperiments items={bandItems} onOpen={openItem} />
               <BandSkills />
               <BandContact />
